@@ -10,7 +10,7 @@ The template file goes in `app/views/notifications` and should match the name in
 
 Within this template, you have access to the following instance variables:
 
-- `@notification` as [the notification object]((The-Notification-Object))
+- `@notification` as [the notification object](The-Notification-Object)
 - `@recipient` as `@notification.recipient`
 - `@sender` as `@notification.sender`
 - `@trigger` as `@notification.trigger` 
