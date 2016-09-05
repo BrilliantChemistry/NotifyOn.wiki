@@ -30,6 +30,6 @@ Notice:
 - The notification name, while arbitrary, **must be unique**. YAML will overwrite identical keys.
 - The `action` parameter (when using `notify_on` in a model) must be stated as `when:`.
 - YAML values are strings by default, so something like `trigger_path(:self)` does not have to be wrapped in quotes.
-- But YAML also tries to interpolate curly braces, so anything using NotifyOn's string interpolation must be wrapped in quotes.
+- But YAML also tries to interpolate curly braces, so anything using [NotifyOn's string interpolation](String-Interpolation) must be wrapped in quotes.
 
 Last, all the bulk configuration really does is convert this YAML file into individual `notify_on` calls (it's a glorified _alias_ for `notify_on`). And it only does this when the server is initialized. Therefore, **you must restart your server when making changes to your bulk configuration.**
