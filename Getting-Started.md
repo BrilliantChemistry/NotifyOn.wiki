@@ -1,5 +1,3 @@
-**WARNING! These docs are for the bleeding edge. They currently reflect the `overhaul` branch, NOT the `master` branch.**
-
 NotifyOn generates automatic notifications as a result of state changes on a particular model in a Rails application. It supports email messages and real-time events (via [Pusher](https://pusher.com)), while also storing each notification in your database so you can use, adjust, and display as you'd wish.
 
 To install NotifyOn, add it to your Gemfile:
