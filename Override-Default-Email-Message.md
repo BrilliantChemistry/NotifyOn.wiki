@@ -11,8 +11,8 @@ The template file goes in `app/views/notifications` and should match the name in
 Within this template, you have access to the following instance variables:
 
 - `@notification` as the notification object
-- `@recipient` as the object that was sent the notification (`to`)
-- `@sender` as the object that sent the notification (`from`)
-- `@trigger` as the object that triggered the notification (`self`)
+- `@recipient` as `@notification.recipient`
+- `@sender` as `@notification.sender`
+- `@trigger` as `@notification.trigger` 
 
-See [The Notification Object](The-Notification-Object) for details on what you can access via `@notification`.
+See [The Notification Object](The-Notification-Object) for more information on `@notification`.
