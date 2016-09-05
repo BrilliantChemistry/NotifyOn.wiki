@@ -1,3 +1,5 @@
+See [The Notification Object](The-Notification-Object) for more information on what you can do with a notification object.
+
 ## Trigger
 
 NotifyOn automatically attaches an association to the model in which you've called `notify_on` (the _trigger_). 
@@ -19,7 +21,3 @@ receives_notifications
 This will provide an association, `notifications`, to that model. For example, say you have an object `current_user` that has _received_ notifications. You can get to those notifications via `current_user.notifications`.
 
 These notifications are also eager loaded so you can access the `sender` and `trigger` objects without running into N+1 problems.
-
----
-
-See [The Notification Object](The-Notification-Object) for more information on what you can do with a notification.
