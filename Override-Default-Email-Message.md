@@ -15,7 +15,4 @@ Within this template, you have access to the following instance variables:
 - `@sender` as the object that sent the notification (`from`)
 - `@trigger` as the object that triggered the notification (`self`)
 
-You can also use properties directly from the notification if you want, such as:
-
-- `@notification.description` as the interpolated description for the notification (`message`). See [String Interpolation](String-Interpolation).
-- `@notification.link` as the resolved reference link for the notification (`link`). See [Dynamic Link Generator](Dynamic-Link-Generator) for details.
+See [The Notification Object](The-Notification-Object) for details on what you can access via `@notification`.
