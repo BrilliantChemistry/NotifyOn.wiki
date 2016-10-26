@@ -92,6 +92,7 @@ If you pass `:email` as a `Hash`, you have the following options:
 - `from`: The default email address to send the email from. If omitted, it uses `NotifyOn.configuration.default_email`.
 - `template`: The name of the email template to render. It defaults to `notify`. See [Override Default Email Message](Override-Default-Email-Message) for more information.
 - `unless`: A `Symbol` representing a conditional method (on the trigger) returning a boolean. If this method returns `true`, the email will not be sent, assuming email is enabled.
+- `attachments`: A `Hash` of key-value pairs that represent a filename-file combination. Both the filename and file resolve to calling a method _on the trigger_. If the filename method is not found, it will fall back to the plain text key. If the file method is not found, the mailer will throw an error. See below for example usage.
 - `save_id`: A `Boolean` that, if set to `true`, will attempt to save the email's `Message-ID` header to a `message_id` column on the trigger.
 
 If you have default options set for email (in your initializer), you can simply set `:email` to `true` and it will use the default settings.
@@ -141,13 +142,22 @@ class Message < ActiveRecord::Base
     :link => 'message_path(:self)',
     :email => {
       :from => '{author.email}',
-      :template => 'new_message'
+      :template => 'new_message',
+      :attachments => { :pdf_name => :pdf_file }
     },
     :pusher => {
       :channel => 'presence-{:env}-message-{id}',
       :event => :new_message
     }
   )
+
+  def pdf_name
+    'my_file.pdf'
+  end
+
+  def pdf_file
+    open('http://loremflickr.com/200/200')
+  end
 
   private
 
